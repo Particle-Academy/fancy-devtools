@@ -17,8 +17,7 @@ npm install --save-dev @particle-academy/fancy-devtools
 ## Find it on the Fancy MCP server
 
 The catalog server is `https://ui.particle.academy/mcp` (streamable HTTP, no API
-key; MCP id `fancy-ui`). This package is not yet listed there; it appears once it
-is in the registry. Look for it later with `search-components`.
+key; MCP id `fancy-ui`). This package is listed there. Find it with `search-components`.
 
 ## API essentials
 
