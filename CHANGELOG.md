@@ -8,19 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-### Security
-
-- Patch the Vite development dependency tree for GHSA-p4f5-76q4-ffq7; dev-server only; the published package is unchanged.
+## [0.2.0] - 2026-12-25
 
 ### Changed
 
+- **The panel reads the kit-wide `--fancy-*` tokens.** Every `--fdt-*` colour now falls through to a react-fancy token (the `-dark` roles, because the panel is always dark) and then to the exact colour it painted before. An `--fdt-*` variable you set still wins, and the two drop shadows stay black. Set the tokens on `:root`: the panel's palette is resolved there, so a token set on a wrapper does not reach it. **What you have to do:** normally nothing. With no token set, every colour is the one it was. If your app already sets `--fancy-*` tokens for react-fancy, this package now follows them too, so look at it once after upgrading.
 - **Docs:** the README and `AGENTS.md` say this package is on the Fancy MCP catalog server, which it is. No code changed; nothing to do.
-- **The rest of the panel's palette follows the theme.** `--fdt-line`, `--fdt-muted`, `--fdt-accent` (the info border) and `--fdt-warning` now read `--fancy-border-dark`, `--fancy-text-muted-dark`, `--fancy-p-info-400` and `--fancy-p-warning-300`, each falling back to the exact colour it painted; setting `--fdt-*` yourself still wins. The two drop shadows stay black at an alpha: the kit has no shadow token. **Nothing to do:** with no token set, the panel is pixel-identical.
-- **Chrome colours read the kit-wide `--fancy-*` tokens.** Hex colours in this package's own chrome (panels, borders, text, focus and selection) now resolve through react-fancy's semantic roles (`--fancy-surface`, `--fancy-text-muted`, `--fancy-border-dark`, ...) or a `--fancy-p-*` primitive, with the same hex as the fallback. Package-local variables keep working and still win when set. **Nothing to do:** with no token set, every colour is unchanged. Document content, data colours and colours handed to a canvas or editor engine stay literal.
 - **CI: the lab-certificate gate verifies against the lab's rotated key list.**
   The lab's first signing key is retired: certificates it already issued still
   verify, and nothing new it signs ever can. Consumers do nothing.
-
 - **Releases need a lab-run certificate.** `publish.yml` gains a read-only
   `lab-certificate` job that every publishing job needs: a tag is published only
   when the fancy-labs lab has certified that exact version and commit. Consumers
@@ -32,6 +28,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - **Docs:** the rebrand entry above said the README and package description were renamed to Fancy Dev Kit. They were not, and should not be: Fancy Dev Kit is the suite's name, Fancy Devtools is this package's. The only change was the badge, and the entry now says that. Docs only; nothing to do.
+
+### Security
+
+- Patch the Vite development dependency tree for GHSA-p4f5-76q4-ffq7; dev-server only; the published package is unchanged.
+- Patch the parse5 development dependency; the published package is unchanged.
 
 ## [0.1.1] - 2026-11-01
 
